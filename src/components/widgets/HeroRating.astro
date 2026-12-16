@@ -1,0 +1,41 @@
+---
+const year = new Date().getFullYear();
+const lastUpdated = new Date().toLocaleDateString('ru-RU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric'
+});
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/60 min-h-screen flex items-center py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+
+    <p class="slide-line text-sm font-bold uppercase tracking-widest text-primary" style="--delay: 0s">
+      Обновлено: {lastUpdated}
+    </p>
+
+    <h1 class="mt-6 text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight text-foreground">
+      <span class="slide-line block" style="--delay: 0.15s">Рейтинг хостингов</span>
+      <span class="slide-line block" style="--delay: 0.3s">и VPS</span>
+      <span class="slide-line block" style="--delay: 0.45s">в России</span>
+      <span class="slide-line block gradient-text" style="--delay: 0.6s">{year}</span>
+    </h1>
+
+    <p class="slide-line mx-auto mt-8 max-w-2xl text-base sm:text-lg text-foreground/80" style="--delay: 0.75s">
+      Сравниваем провайдеров по реальным показателям: TTFB, аптайм, цена.
+      Данные обновляются автоматически каждые 24 часа. Честный рейтинг без скрытой рекламы.
+    </p>
+
+    <div class="slide-line mt-10 flex flex-wrap items-center justify-center gap-3" style="--delay: 0.9s">
+      <a href="#hosting-rating"
+         class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30">
+        Смотреть рейтинг хостинга
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#vps-rating"
+         class="inline-flex items-center gap-2 rounded-xl border border-border bg-background/80 backdrop-blur px-6 py-3 text-sm font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:bg-muted">
+        Сравнить VPS
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,17 +1,18 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
-  base: '/'
-  trailingSlash: false
-
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  name: "HostyHost"
+  site: "https://rekprosto73.github.io/hostyhost"
+  #base: "/hostyhost"
+  params:
+    default_lang: "ru"
+    author: "HostyHost"
+    description: "Рейтинг хостингов в России — независимые тесты"   
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
+    default: HostyHost
     template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+  description: "Аптайм хостинга. Честный обзор"
   robots:
     index: true
     follow: true
@@ -70,3 +71,16 @@ analytics:
 
 ui:
   theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+
+footer:
+  isEnabled: true
+  links:
+    - text: 'Хостинг'
+      href: '#hosting-rating'
+    - text: 'VPS'
+      href: '#vps-rating'
+    - text: 'Как тестируем'
+      href: '#faq'
+  text: >-
+    © 2026 HostyHost. Независимый мониторинг хостинг-провайдеров.
+    Мы можем получать комиссию по партнёрским ссылкам — это не влияет на объективность рейтинга.
