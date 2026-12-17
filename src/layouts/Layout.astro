@@ -1,5 +1,5 @@
 ---
-import CookieBanner from '~/components/CookieBanner.astro';   
+import CookieBanner from '~/components/CookieBanner.astro';
 import '~/assets/styles/tailwind.css';
 import '~/styles/custom.css';
 
@@ -39,7 +39,6 @@ const { language, textDirection } = I18N;
     <ApplyColorMode />
     <Metadata {...metadata} />
     <SiteVerification />
-    
 
     <link rel="preconnect" href="https://images.unsplash.com" />
 
@@ -54,7 +53,7 @@ const { language, textDirection } = I18N;
     <slot />
 
     <Intersect />
-<Fragment slot="footer" />
-<CookieBanner />   
+    <Fragment slot="footer"></Fragment>
+    <CookieBanner />
   </body>
 </html>
