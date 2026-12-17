@@ -62,7 +62,7 @@ const ttfbStyle = (ms: number) =>
           {sorted.map((item, index) => {
             const isTop = index === 0;
             const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : null;
-            const it: any = item;
+            const it = item as { cpu: string; ram: string; disk: string };
             return (
               <tr class:list={['border-b border-border last:border-0 transition-colors hover:bg-muted/40', { 'bg-primary/5': isTop }]}>
                 <td class="px-4 py-4 text-center text-xl">{medal ?? (index + 1)}</td>

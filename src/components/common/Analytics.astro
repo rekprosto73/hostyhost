@@ -2,7 +2,7 @@
 const isProd = import.meta.env.PROD;
 ---
 
-{isProd ? (
+{isProd && (
   <>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKGN2XCK" is:inline></script>
@@ -36,4 +36,4 @@ const isProd = import.meta.env.PROD;
       <div><img src="https://mc.yandex.ru/watch/115151708" style="position:absolute; left:-9999px;" alt="" /></div>
     </noscript>
   </>
-) : null}
+)}   
