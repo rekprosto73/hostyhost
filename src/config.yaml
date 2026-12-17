@@ -11,7 +11,7 @@ site:
 metadata:
   title:
     default: HostyHost
-    template: '%s — AstroWind'
+    template: '%s — Честный рейтинг хостинга в России'
   description: 'Аптайм хостинга. Честный обзор'
   robots:
     index: true
