@@ -25,4 +25,4 @@ pnpm-debug.log*
 pnpm-lock.yaml
 pnpm-workspace.yaml
 
-.astro
+.astro.env
