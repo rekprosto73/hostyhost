@@ -14,7 +14,6 @@ import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import Intersect from '~/components/common/Intersect.astro';
-import FooterCustom from '~/components/widgets/FooterCustom.astro';
 
 // Comment the line below to disable View Transitions
 import { ClientRouter } from 'astro:transitions';
@@ -23,10 +22,12 @@ import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
+  title?: string;  // Добавьте эту строку
 }
 
 const { metadata = {} } = Astro.props;
 const { language, textDirection } = I18N;
+
 ---
 
 <!doctype html>

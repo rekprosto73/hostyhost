@@ -1,13 +1,11 @@
 ---
-// Аналитика загружается только в production (npm run build)
-// В dev-режиме счётчики не инициализируются, чтобы не портить статистику тестовыми посещениями
 const isProd = import.meta.env.PROD;
 ---
 
 {isProd && (
   <>
     <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKGN2XCK"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKGN2XCK" is:inline></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -15,7 +13,7 @@ const isProd = import.meta.env.PROD;
     </script>
 
     <!-- Яндекс.Метрика -->
-    <script type="text/javascript">
+    <script type="text/javascript" is:inline>
       (function(m,e,t,r,i,k,a){
           m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
           m[i].l=1*new Date();
@@ -35,9 +33,7 @@ const isProd = import.meta.env.PROD;
       });
     </script>
     <noscript>
-      <div>
-        <img src="https://mc.yandex.ru/watch/115151708" style="position:absolute; left:-9999px;" alt="" />
-      </div>
+      <div><img src="https://mc.yandex.ru/watch/115151708" style="position:absolute; left:-9999px;" alt="" /></div>
     </noscript>
   </>
 )}

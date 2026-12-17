@@ -62,6 +62,7 @@ const ttfbStyle = (ms: number) =>
           {sorted.map((item, index) => {
             const isTop = index === 0;
             const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : null;
+            const it: any = item;
             return (
               <tr class:list={['border-b border-border last:border-0 transition-colors hover:bg-muted/40', { 'bg-primary/5': isTop }]}>
                 <td class="px-4 py-4 text-center text-xl">{medal ?? (index + 1)}</td>
@@ -82,9 +83,9 @@ const ttfbStyle = (ms: number) =>
                 {dataType === 'vps' ? (
                   <>
                     <td class="px-4 py-4 text-foreground">
-                      <span class="font-semibold">{item.cpu}</span> / <span class="font-semibold">{item.ram}</span>
+                      <span class="font-semibold">{it.cpu}</span> / <span class="font-semibold">{it.ram}</span>
                     </td>
-                    <td class="px-4 py-4 text-muted-foreground">{item.disk}</td>
+                    <td class="px-4 py-4 text-muted-foreground">{it.disk}</td>
                   </>
                 ) : (
                   <td class="px-4 py-4 font-medium text-muted-foreground">{item.uptime}</td>
