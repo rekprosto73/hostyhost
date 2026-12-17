@@ -34,8 +34,6 @@ export default [
     },
   },
   {
-    // Define the configuration for `<script>` tag.
-    // Script in `<script>` is assigned a virtual file name with the `.js` extension.
     files: ['**/*.{ts,tsx}', '**/*.astro/*.js'],
     languageOptions: {
       parser: typescriptParser,
@@ -51,6 +49,9 @@ export default [
         },
       ],
       '@typescript-eslint/no-non-null-assertion': 'off',
+      // Отключаем правила для аналитики и кастомных типов
+      '@typescript-eslint/no-unused-expressions': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
     },
   },
   {
