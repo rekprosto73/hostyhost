@@ -1,5 +1,6 @@
 ---
-import { readFileSync } from 'node:fs';
+import hostingData from '~/data/hosting.json';
+import vpsData from '~/data/vps.json';
 
 interface Props {
   title?: string;
@@ -10,9 +11,7 @@ interface Props {
 
 const { title = 'Рейтинг', subtitle, tagline, dataType } = Astro.props;
 
-const data = JSON.parse(
-  readFileSync(new URL(`../../data/${dataType}.json`, import.meta.url), 'utf-8')
-);
+const data = dataType === 'vps' ? vpsData : hostingData;
 const sorted = [...data].sort((a, b) => b.score - a.score);
 
 const lastUpdated = new Date().toLocaleDateString('ru-RU', {
@@ -41,8 +40,8 @@ const ttfbStyle = (ms: number) =>
 
     <div class="overflow-x-auto rounded-2xl border border-border bg-background shadow-sm">
       <table class="w-full text-sm">
-  <thead>
-  <tr class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-left text-white">
+        <thead>
+          <tr class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-left text-white">
             <th class="px-4 py-3 font-semibold text-white text-center w-14">#</th>
             <th class="px-4 py-3 font-semibold text-white">{dataType === 'hosting' ? 'Хостинг' : 'Провайдер'}</th>
             <th class="px-4 py-3 font-semibold text-white">Цена от</th>
