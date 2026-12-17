@@ -1,0 +1,97 @@
+---
+---
+
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 shadow-lg" style="display: none;">
+  <div class="mx-auto flex max-w-4xl flex-col items-start gap-4 sm:flex-row sm:items-center">
+    <p class="flex-1 text-sm text-gray-700 dark:text-gray-300">
+      Мы используем аналитические cookie (Яндекс Метрика) для статистики посещений.
+      Подробнее — в <a href="/hostyhost/cookie-policy" class="underline text-primary">политике cookie</a>.
+    </p>
+    <div class="flex shrink-0 gap-2">
+      <button id="cookie-accept" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+        Принять
+      </button>
+      <button id="cookie-reject" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800">
+        Отклонить
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  declare global {
+    interface Window {
+      ym: any;
+      dataLayer: any[];
+      __analyticsLoaded: boolean;
+    }
+  }
+
+  function loadAnalytics() {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+
+    const gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKGN2XCK';
+    document.head.appendChild(gtm);
+
+    const ym = document.createElement('script');
+    ym.type = 'text/javascript';
+    ym.async = true;
+    ym.src = 'https://mc.yandex.ru/metrika/tag.js';
+    ym.onload = () => {
+  setTimeout(() => {
+    (window as any).ym?.(115151708, 'init', {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: 'dataLayer',
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true,
+    });
+  }, 100);
+};   
+    document.head.appendChild(ym);
+  }
+
+  function showBanner() {
+    document.getElementById('cookie-banner')!.style.display = 'block';
+  }
+
+  function hideBanner() {
+    document.getElementById('cookie-banner')!.style.display = 'none';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const consent = localStorage.getItem('cookie-consent');
+    if (!consent) {
+      showBanner();
+    } else {
+      const { choice } = JSON.parse(consent);
+      if (choice === 'accept') loadAnalytics();
+    }
+
+    document.getElementById('cookie-accept')?.addEventListener('click', () => {
+      localStorage.setItem('cookie-consent', JSON.stringify({ choice: 'accept', date: new Date().toISOString(), version: 1 }));
+      loadAnalytics();
+      hideBanner();
+    });
+
+    document.getElementById('cookie-reject')?.addEventListener('click', () => {
+      localStorage.setItem('cookie-consent', JSON.stringify({ choice: 'reject', date: new Date().toISOString(), version: 1 }));
+      hideBanner();
+    });
+
+    document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('cookie-consent');
+        window.__analyticsLoaded = false;
+        location.reload();
+      });
+    });
+  });
+</script>   

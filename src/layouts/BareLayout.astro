@@ -1,0 +1,26 @@
+---
+import 'tailwindcss';
+import '~/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = '', description = '' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-950 min-h-screen font-sans">
+    <main class="mx-auto max-w-2xl px-6 py-16">
+      <div class="rounded-xl bg-white dark:bg-gray-900 p-8 shadow-sm ring-1 ring-gray-200 dark:ring-gray-800">
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>   
