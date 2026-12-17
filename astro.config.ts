@@ -22,8 +22,6 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
 export default defineConfig({
-  site: 'https://rekprosto73.github.io',
-  base: '/hostyhost',
   output: 'static',
 
   prefetch: {
