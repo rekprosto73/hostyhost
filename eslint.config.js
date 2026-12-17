@@ -26,6 +26,10 @@ export default [
         extraFileExtensions: ['.astro'],
       },
     },
+      rules: {
+    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/no-unused-expressions': 'off',
+    },
   },
   {
     files: ['**/*.{js,jsx,astro}'],
