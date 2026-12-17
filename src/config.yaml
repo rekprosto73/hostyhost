@@ -5,14 +5,14 @@ site:
   params:
     default_lang: 'ru'
     author: 'HostyHost'
-    description: 'Рейтинг хостингов в России — независимые тесты'
+    description: 'Аптайм хостинга. Честный обзор, сравнение и независимые тесты'
 
 # Default SEO metadata
 metadata:
   title:
     default: HostyHost
-    template: '%s — Честный рейтинг хостинга в России'
-  description: 'Аптайм хостинга. Честный обзор'
+    template: '%s — Честный обзор и рейтинг хостинга в России'
+  description: 'Рейтинг хостингов в России — независимые тесты. Сравнение и обзор хостинг-провайдеров: TTFB, аптайм, цены. Какой хостинг или VPS выбрать?'
   robots:
     index: true
     follow: true
