@@ -15,27 +15,31 @@ const data = dataType === 'vps' ? vpsData : hostingData;
 const sorted = [...data].sort((a, b) => b.score - a.score);
 
 const lastUpdated = new Date().toLocaleDateString('ru-RU', {
-  day: 'numeric', month: 'long', year: 'numeric'
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
 });
 
 const ttfbStyle = (ms: number) =>
   ms < 200
     ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
     : ms < 300
-    ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-    : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
+      ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+      : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
 ---
 
 <section class="py-16 sm:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center mb-10">
-      {tagline && (
-        <p class="text-sm font-semibold uppercase tracking-wider text-primary mb-2">{tagline}</p>
-      )}
+      {tagline && <p class="text-sm font-semibold uppercase tracking-wider text-primary mb-2">{tagline}</p>}
       <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">{title}</h2>
-      {subtitle && (
-        <p class="text-lg text-muted-foreground">{subtitle} · Обновлено: {lastUpdated}</p>
-      )}
+      {
+        subtitle && (
+          <p class="text-lg text-muted-foreground">
+            {subtitle} · Обновлено: {lastUpdated}
+          </p>
+        )
+      }
     </div>
 
     <div class="overflow-x-auto rounded-2xl border border-border bg-background shadow-sm">
@@ -45,79 +49,105 @@ const ttfbStyle = (ms: number) =>
             <th class="px-4 py-3 font-semibold text-white text-center w-14">#</th>
             <th class="px-4 py-3 font-semibold text-white">{dataType === 'hosting' ? 'Хостинг' : 'Провайдер'}</th>
             <th class="px-4 py-3 font-semibold text-white">Цена от</th>
-            {dataType === 'vps' ? (
-              <>
-                <th class="px-4 py-3 font-semibold text-white">CPU / RAM</th>
-                <th class="px-4 py-3 font-semibold text-white">Диск</th>
-              </>
-            ) : (
-              <th class="px-4 py-3 font-semibold text-white">Аптайм</th>
-            )}
+            {
+              dataType === 'vps' ? (
+                <>
+                  <th class="px-4 py-3 font-semibold text-white">CPU / RAM</th>
+                  <th class="px-4 py-3 font-semibold text-white">Диск</th>
+                </>
+              ) : (
+                <th class="px-4 py-3 font-semibold text-white">Аптайм</th>
+              )
+            }
             <th class="px-4 py-3 font-semibold text-white">TTFB (мс)</th>
             <th class="px-4 py-3 font-semibold text-white text-center">Рейтинг</th>
             <th class="px-4 py-3 font-semibold text-white text-right">Действие</th>
           </tr>
         </thead>
         <tbody>
-          {sorted.map((item, index) => {
-            const isTop = index === 0;
-            const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : null;
-            const it = item as { cpu: string; ram: string; disk: string };
-            return (
-              <tr class:list={['border-b border-border last:border-0 transition-colors hover:bg-muted/40', { 'bg-primary/5': isTop }]}>
-                <td class="px-4 py-4 text-center text-xl">{medal ?? (index + 1)}</td>
-                <td class="px-4 py-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-base text-foreground">{item.name}</span>
-                    {item.badge && (
-                      <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <div class="mt-0.5 text-xs text-muted-foreground">
-                    {item.url.replace('https://', '').replace('www.', '')}
-                  </div>
-                </td>
-                <td class="px-4 py-4 font-semibold text-foreground">{item.price}</td>
-                {dataType === 'vps' ? (
-                  <>
-                    <td class="px-4 py-4 text-foreground">
-                      <span class="font-semibold">{it.cpu}</span> / <span class="font-semibold">{it.ram}</span>
-                    </td>
-                    <td class="px-4 py-4 text-muted-foreground">{it.disk}</td>
-                  </>
-                ) : (
-                  <td class="px-4 py-4 font-medium text-muted-foreground">{item.uptime}</td>
-                )}
-                <td class="px-4 py-4">
-                  <span class={`inline-flex items-center rounded-lg px-2.5 py-1 text-sm font-bold ${ttfbStyle(item.ttfb)}`}>
-                    {item.ttfb} мс
-                  </span>
-                </td>
-                <td class="px-4 py-4 text-center">
-                  <div class="text-2xl font-black text-primary">{item.score}</div>
-                  <div class="text-xs text-muted-foreground">из 10</div>
-                </td>
-                <td class="px-4 py-4 text-right">
-                  <a
-                    href={item.affiliateLink}
-                    target="_blank"
-                    rel="nofollow sponsored noopener"
-                    class:list={[
-                      'inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                      isTop
-                        ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                        : 'border border-border bg-background text-foreground hover:bg-muted'
-                    ]}
-                  >
-                    Перейти
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                  </a>
-                </td>
-              </tr>
-            );
-          })}
+          {
+            sorted.map((item, index) => {
+              const isTop = index === 0;
+              const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : null;
+              const it = item as { cpu: string; ram: string; disk: string };
+              return (
+                <tr
+                  class:list={[
+                    'border-b border-border last:border-0 transition-colors hover:bg-muted/40',
+                    { 'bg-primary/5': isTop },
+                  ]}
+                >
+                  <td class="px-4 py-4 text-center text-xl">{medal ?? index + 1}</td>
+                  <td class="px-4 py-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-bold text-base text-foreground">{item.name}</span>
+                      {item.badge && (
+                        <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="mt-0.5 text-xs text-muted-foreground">
+                      {item.url.replace('https://', '').replace('www.', '')}
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 font-semibold text-foreground">{item.price}</td>
+                  {dataType === 'vps' ? (
+                    <>
+                      <td class="px-4 py-4 text-foreground">
+                        <span class="font-semibold">{it.cpu}</span> / <span class="font-semibold">{it.ram}</span>
+                      </td>
+                      <td class="px-4 py-4 text-muted-foreground">{it.disk}</td>
+                    </>
+                  ) : (
+                    <td class="px-4 py-4 font-medium text-muted-foreground">{item.uptime}</td>
+                  )}
+                  <td class="px-4 py-4">
+                    <span
+                      class={`inline-flex items-center rounded-lg px-2.5 py-1 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
+                    >
+                      {item.ttfb} мс
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-center">
+                    <div class="text-2xl font-black text-primary">{item.score}</div>
+                    <div class="text-xs text-muted-foreground">из 10</div>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <a
+                      href={item.affiliateLink}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      class:list={[
+                        'inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
+                        isTop
+                          ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                          : 'border border-border bg-background text-foreground hover:bg-muted',
+                      ]}
+                    >
+                      Перейти
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <>
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </>
+                      </svg>
+                    </a>
+                  </td>
+                </tr>
+              );
+            })
+          }
         </tbody>
       </table>
     </div>

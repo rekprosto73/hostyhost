@@ -1,7 +1,7 @@
 import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
-   links: [
+  links: [
     {
       text: 'Рейтинг',
       href: '/hostyhost/',
@@ -9,7 +9,6 @@ export const headerData = {
     {
       text: 'Блог',
       href: '/hostyhost/blog/',
-        
     },
   ],
   actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],

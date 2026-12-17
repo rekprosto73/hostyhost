@@ -24,13 +24,16 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-             shimmer 4s linear infinite;
+  animation:
+    slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    shimmer 4s linear infinite;
   animation-delay: var(--delay, 0s), 0s;
 }
 
 @keyframes shimmer {
-  to { background-position: 200% center; }
+  to {
+    background-position: 200% center;
+  }
 }
 
 /* Уважение к настройкам пользователя */
@@ -98,7 +101,7 @@
       rgba(59, 130, 246, 0.1) 100%
     );
   }
-  
+
   .info-card__inner {
     background: rgba(30, 41, 59, 0.8);
   }
@@ -106,7 +109,8 @@
 
 /* Анимированный градиент для информационных карточек */
 @keyframes gradientShift {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -157,6 +161,12 @@
   animation: cardFadeIn 0.6s ease-out both;
 }
 
-.info-card__inner--animated:nth-child(1) { animation-delay: 0.1s; }
-.info-card__inner--animated:nth-child(2) { animation-delay: 0.2s; }
-.info-card__inner--animated:nth-child(3) { animation-delay: 0.3s; }
+.info-card__inner--animated:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.info-card__inner--animated:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.info-card__inner--animated:nth-child(3) {
+  animation-delay: 0.3s;
+}

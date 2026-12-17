@@ -22,12 +22,11 @@ import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
-  title?: string;  // Добавьте эту строку
+  title?: string; // Добавьте эту строку
 }
 
 const { metadata = {} } = Astro.props;
 const { language, textDirection } = I18N;
-
 ---
 
 <!doctype html>

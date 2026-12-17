@@ -1,18 +1,18 @@
 site:
-  name: "HostyHost"
-  site: "https://rekprosto73.github.io/hostyhost"
+  name: 'HostyHost'
+  site: 'https://rekprosto73.github.io/hostyhost'
   #base: "/hostyhost"
   params:
-    default_lang: "ru"
-    author: "HostyHost"
-    description: "Рейтинг хостингов в России — независимые тесты"   
+    default_lang: 'ru'
+    author: 'HostyHost'
+    description: 'Рейтинг хостингов в России — независимые тесты'
 
 # Default SEO metadata
 metadata:
   title:
     default: HostyHost
     template: '%s — AstroWind'
-  description: "Аптайм хостинга. Честный обзор"
+  description: 'Аптайм хостинга. Честный обзор'
   robots:
     index: true
     follow: true
