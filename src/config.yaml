@@ -1,7 +1,7 @@
 site:
   name: 'HostyHost'
   site: 'https://rekprosto73.github.io/hostyhost'
-  #base: "/hostyhost"
+  base: '/hostyhost'
   params:
     default_lang: 'ru'
     author: 'HostyHost'
