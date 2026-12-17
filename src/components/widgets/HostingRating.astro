@@ -26,6 +26,8 @@ const ttfbStyle = (ms: number) =>
     : ms < 300
       ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
       : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
+
+const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1));
 ---
 
 <section class="py-16 sm:py-20">
@@ -42,7 +44,8 @@ const ttfbStyle = (ms: number) =>
       }
     </div>
 
-    <div class="overflow-x-auto rounded-2xl border border-border bg-background shadow-sm">
+    <!-- ====== ДЕСКТОП: ТАБЛИЦА ====== -->
+    <div class="hidden md:block overflow-x-auto rounded-2xl border border-border bg-background shadow-sm">
       <table class="w-full text-sm">
         <thead>
           <tr class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-left text-white">
@@ -68,16 +71,15 @@ const ttfbStyle = (ms: number) =>
           {
             sorted.map((item, index) => {
               const isTop = index === 0;
-              const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : null;
               const it = item as { cpu: string; ram: string; disk: string };
               return (
                 <tr
                   class:list={[
-                    'border-b border-border last:border-0 transition-colors hover:bg-muted/40',
+                    'border-b border-border last:border-0 transition-colors hover:bg-[#d1d5e9]/40',
                     { 'bg-primary/5': isTop },
                   ]}
                 >
-                  <td class="px-4 py-4 text-center text-xl">{medal ?? index + 1}</td>
+                  <td class="px-4 py-4 text-center text-xl">{medal(index)}</td>
                   <td class="px-4 py-4">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="font-bold text-base text-foreground">{item.name}</span>
@@ -91,16 +93,16 @@ const ttfbStyle = (ms: number) =>
                       {item.url.replace('https://', '').replace('www.', '')}
                     </div>
                   </td>
-                  <td class="px-4 py-4 font-semibold text-foreground">{item.price}</td>
+                  <td class="px-4 py-4 font-semibold text-foreground whitespace-nowrap">{item.price}</td>
                   {dataType === 'vps' ? (
                     <>
-                      <td class="px-4 py-4 text-foreground">
+                      <td class="px-4 py-4 text-foreground whitespace-nowrap">
                         <span class="font-semibold">{it.cpu}</span> / <span class="font-semibold">{it.ram}</span>
                       </td>
                       <td class="px-4 py-4 text-muted-foreground">{it.disk}</td>
                     </>
                   ) : (
-                    <td class="px-4 py-4 font-medium text-muted-foreground">{item.uptime}</td>
+                    <td class="px-4 py-4 font-medium text-muted-foreground whitespace-nowrap">{item.uptime}</td>
                   )}
                   <td class="px-4 py-4">
                     <span
@@ -119,10 +121,10 @@ const ttfbStyle = (ms: number) =>
                       target="_blank"
                       rel="nofollow sponsored noopener"
                       class:list={[
-                        'inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
+                        'inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap',
                         isTop
-                          ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                          : 'border border-border bg-background text-foreground hover:bg-muted',
+                          ? 'bg-blue-500 text-white hover:bg-primary/90'
+                          : 'border border-border bg-background text-foreground hover:bg-blue-500 hover:text-white hover:border-blue-500',
                       ]}
                     >
                       Перейти
@@ -137,10 +139,8 @@ const ttfbStyle = (ms: number) =>
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       >
-                        <>
-                          <path d="M5 12h14" />
-                          <path d="m12 5 7 7-7 7" />
-                        </>
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
                       </svg>
                     </a>
                   </td>
@@ -150,6 +150,109 @@ const ttfbStyle = (ms: number) =>
           }
         </tbody>
       </table>
+    </div>
+
+    <!-- ====== МОБИЛЬНЫЕ: КАРТОЧКИ ====== -->
+    <div class="md:hidden space-y-3">
+      {
+        sorted.map((item, index) => {
+          const isTop = index === 0;
+          const it = item as { cpu: string; ram: string; disk: string };
+          return (
+            <a
+              href={item.affiliateLink}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class:list={[
+                'block rounded-2xl border p-4 shadow-sm transition-all no-underline',
+                isTop
+                  ? 'border-primary/40 bg-primary/5 hover:shadow-lg hover:-translate-y-1'
+                  : 'border-border bg-background hover:shadow-md hover:-translate-y-0.5',
+              ]}
+            >
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-2xl leading-none shrink-0">{medal(index)}</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold text-base text-foreground">{item.name}</span>
+                      {item.badge && (
+                        <span class="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="text-xs text-muted-foreground truncate">
+                      {item.url.replace('https://', '').replace('www.', '')}
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-2xl font-black text-primary leading-none">{item.score}</div>
+                  <div class="text-[10px] text-muted-foreground">из 10</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                  <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
+                  <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
+                </div>
+                <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                  <div class="text-[10px] uppercase tracking-wide text-muted-foreground">TTFB</div>
+                  <span
+                    class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
+                  >
+                    {item.ttfb} мс
+                  </span>
+                </div>
+                {dataType === 'vps' ? (
+                  <>
+                    <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                      <div class="text-[10px] uppercase tracking-wide text-muted-foreground">CPU / RAM</div>
+                      <div class="font-semibold text-foreground text-sm whitespace-nowrap">
+                        {it.cpu} / {it.ram}
+                      </div>
+                    </div>
+                    <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                      <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Диск</div>
+                      <div class="font-semibold text-foreground text-sm whitespace-nowrap">{it.disk}</div>
+                    </div>
+                  </>
+                ) : (
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2 col-span-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Аптайм</div>
+                    <div class="font-semibold text-foreground text-sm">{item.uptime}</div>
+                  </div>
+                )}
+              </div>
+
+              <div
+                class:list={[
+                  'flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors w-full',
+                  isTop ? 'bg-blue-500 text-white' : 'border border-border bg-background text-foreground',
+                ]}
+              >
+                Перейти на {item.name}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </div>
+            </a>
+          );
+        })
+      }
     </div>
   </div>
 </section>

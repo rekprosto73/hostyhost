@@ -1,15 +1,9 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import astrowind from '@onwidget/astrowind';
 
 export default defineConfig({
   site: 'https://hostyhost.ru',
   base: '/',
-  integrations: [
-    astrowind({
-      config: './src/config.yaml'
-    })
-  ],
   vite: {
     plugins: [tailwindcss()],
   },

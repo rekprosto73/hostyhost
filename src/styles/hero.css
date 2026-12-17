@@ -1,3 +1,7 @@
+/* ============================================
+   СТАРЫЕ СТИЛИ — оставляем как есть
+   ============================================ */
+
 /* Плавное появление снизу вверх для каждой строки */
 @keyframes slideUp {
   from {
@@ -169,4 +173,210 @@
 }
 .info-card__inner--animated:nth-child(3) {
   animation-delay: 0.3s;
+}
+
+/* ============================================
+   НОВЫЕ СТИЛИ — усиленные эффекты для hero и stats
+   ============================================ */
+
+/* Плавающие световые пятна (orbs) для hero */
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -50px) scale(1.15);
+  }
+  66% {
+    transform: translate(-30px, 40px) scale(0.9);
+  }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(55px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.hero-orb--1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.85), rgba(59, 130, 246, 0) 70%);
+  top: -60px;
+  left: -80px;
+}
+
+.hero-orb--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.85), rgba(139, 92, 246, 0) 70%);
+  bottom: -80px;
+  right: -60px;
+  animation-delay: -3s;
+}
+
+.hero-orb--3 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.8), rgba(6, 182, 212, 0) 70%);
+  top: 35%;
+  right: 12%;
+  animation-delay: -6s;
+}
+
+.hero-orb--4 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.75), rgba(217, 70, 239, 0) 70%);
+  bottom: 10%;
+  left: 8%;
+  animation-delay: -8s;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Усиленный градиентный текст (опционально — можно заменить gradient-text) */
+.gradient-text-strong {
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #d946ef, #2563eb);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(124, 58, 237, 0.35));
+  animation:
+    slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+    shimmer 3s linear infinite;
+  animation-delay: var(--delay, 0s), 0s;
+}
+
+/* Анимированный градиентный фон секции "Цифры" */
+@keyframes bgShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.stats-bg {
+  background: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.22) 0%,
+    var(--background, #fff) 30%,
+    rgba(59, 130, 246, 0.22) 50%,
+    var(--background, #fff) 70%,
+    rgba(217, 70, 239, 0.22) 100%
+  );
+  background-size: 300% 300%;
+  animation: bgShift 12s ease infinite;
+}
+@media (min-width: 1024px) {
+  .stats-bg {
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+}
+
+/* Светящиеся карточки-счётчики (работает в Firefox и Chrome) */
+.stat-glow {
+  position: relative;
+  border: none;
+  background: var(--background, #fff);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stat-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #d946ef, #3b82f6);
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bgShift 5s linear infinite;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.stat-glow:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 34px rgba(99, 102, 241, 0.35);
+}
+
+/* Пульс числа при достижении цели */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stat-value.done {
+  animation: pop 0.5s ease;
+}
+
+/* Тёмная тема для новых блоков */
+@media (prefers-color-scheme: dark) {
+  .stat-glow {
+    background: #0f172a;
+  }
+
+  .stats-bg {
+    background: linear-gradient(
+      120deg,
+      rgba(99, 102, 241, 0.3) 0%,
+      #0f172a 30%,
+      rgba(59, 130, 246, 0.3) 50%,
+      #0f172a 70%,
+      rgba(217, 70, 239, 0.3) 100%
+    );
+    background-size: 300% 300%;
+  }
+}
+
+/* Отключение анимаций для пользователей с prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb,
+  .gradient-text-strong,
+  .stats-bg,
+  .stat-glow::before {
+    animation: none;
+  }
+}
+/* === МОБИЛЬНЫЕ (до 767px): отступы блока "Цифры" + приглушение цвета hero === */
+@media (max-width: 767px) {
+  .stats-bg {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  /* приглушаем цветные пятна на первом экране на 20% (0.9 → 0.72) */
+  .hero-orb {
+    opacity: 0.58;
+  }
 }
