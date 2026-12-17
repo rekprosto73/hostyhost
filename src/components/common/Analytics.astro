@@ -4,15 +4,12 @@ const isProd = import.meta.env.PROD;
 
 {isProd && (
   <>
-    <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKGN2XCK" is:inline></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
-
-    <!-- Яндекс.Метрика -->
     <script type="text/javascript" is:inline>
       (function(m,e,t,r,i,k,a){
           m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};

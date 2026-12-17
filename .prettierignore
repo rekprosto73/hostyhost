@@ -2,3 +2,6 @@ dist
 node_modules
 .github
 .changeset
+src/data/post/how-to-customize-astrowind-to-your-brand.md
+src/data/post/markdown-elements-demo-post.mdx   
+echo "src/components/common/Analytics.astro" >> .prettierignore   
