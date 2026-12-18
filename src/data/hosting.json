@@ -36,14 +36,14 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 169 ₽/мес",
-    "ttfb": 177,
+    "ttfb": 444,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 8.9,
+    "score": 6.2,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596"
   },
