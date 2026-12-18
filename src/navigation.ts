@@ -4,11 +4,11 @@ export const headerData = {
   links: [
     {
       text: 'Рейтинг',
-      href: '/hostyhost/',
+      href: '/',
     },
     {
       text: 'Блог',
-      href: '/hostyhost/blog/',
+      href: '/blog/',
     },
   ],
   actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],

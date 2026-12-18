@@ -5,6 +5,7 @@ import HeroRating from '~/components/widgets/HeroRating.astro';
 import HostingRating from '~/components/widgets/HostingRating.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import FooterCustom from '~/components/widgets/FooterCustom.astro';
+import MeasurementsInfo from '~/components/widgets/MeasurementsInfo.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -216,7 +217,7 @@ const year = new Date().getFullYear();
       dataType="vps"
     />
   </div>
-
+  
   <!-- 8. НОВЫЙ SEO-БЛОК: Топ хостинг-провайдеров России -->
   <section class="py-10 sm:py-14">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -287,6 +288,8 @@ const year = new Date().getFullYear();
       </div>
     </div>
   </section>
+  <!-- 8.5. ДИСКЛЕЙМЕР ОБ ИЗМЕРЕНИЯХ -->
+  <MeasurementsInfo />
 
   <!-- 9. FAQ -->
   <div id="faq">
