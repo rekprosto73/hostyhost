@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://hostyhost.ru/sitemap-index.xml
