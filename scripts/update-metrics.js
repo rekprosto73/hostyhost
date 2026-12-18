@@ -29,18 +29,57 @@ const MONITOR_IDS = {
 
 // ===== ФУНКЦИИ ЗАМЕРА =====
 
-function measureTTFB(url, timeout = 10000) {
-  return new Promise((resolve) => {
-    const start = Date.now();
-    const req = https.get(url, {
-      timeout,
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
-    }, (res) => {
-      const ttfb = Date.now() - start;
-      resolve(ttfb);
-    });
-    req.on('timeout', () => { req.destroy(); resolve(9999); });
-    req.on('error', () => resolve(9999));
+/**
+ * Измеряет TTFB с 5 попытками, берёт минимум из валидных (≤500 мс).
+ * Если все попытки неудачные — возвращает null (старое значение сохраняется).
+ */
+function measureTTFB(url, attempts = 5) {
+  return new Promise(async (resolve) => {
+    const results = [];
+    
+    console.log(`\n  📡 Measuring ${url} (${attempts} attempts)...`);
+    
+    for (let i = 0; i < attempts; i++) {
+      const ttfb = await new Promise((res) => {
+        const start = Date.now();
+        const req = https.get(url, {
+          timeout: 10000,
+          headers: { 
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'ru-RU,ru;q=0.9,en;q=0.8',
+          }
+        }, (response) => {
+          const ttfb = Date.now() - start;
+          response.destroy(); // Закрываем соединение сразу после headers
+          response.resume();  // Освобождаем память
+          res(ttfb);
+        });
+        req.on('timeout', () => { req.destroy(); res(9999); });
+        req.on('error', () => res(9999));
+      });
+      
+      console.log(`     Attempt ${i + 1}: ${ttfb} ms${ttfb > 500 ? ' ✗ (ignored)' : ' ✓'}`);
+      
+      // Сохраняем только валидные замеры (≤500 мс)
+      if (ttfb <= 500) {
+        results.push(ttfb);
+      }
+      
+      // Пауза 1 сек между попытками (кроме последней)
+      if (i < attempts - 1) {
+        await new Promise(r => setTimeout(r, 1000));
+      }
+    }
+    
+    if (results.length === 0) {
+      console.log(`     ⚠ No valid measurements — keeping old value`);
+      resolve(null);
+    } else {
+      const minTTFB = Math.min(...results);
+      console.log(`     ✓ Final TTFB: ${minTTFB} ms (min of ${results.length} valid)`);
+      resolve(minTTFB);
+    }
   });
 }
 
@@ -101,9 +140,16 @@ async function updateFile(filePath, monitorIds) {
   const uptimes = await getUptimeFromAPI(Object.values(monitorIds));
 
   for (const item of data) {
-    // Замер TTFB
-    const ttfb = await measureTTFB(item.url);
-    item.ttfb = Math.round(ttfb);
+    console.log(`\n📊 ${item.name}:`);
+    
+    // Замер TTFB (5 попыток, минимум из валидных)
+    const newTTFB = await measureTTFB(item.url);
+    
+    if (newTTFB !== null) {
+      item.ttfb = newTTFB;
+    } else {
+      console.log(`     Keeping old TTFB: ${item.ttfb} ms`);
+    }
 
     // Аптайм из UptimeRobot (если есть ключ)
     if (uptimes[item.name]) {
@@ -117,10 +163,12 @@ async function updateFile(filePath, monitorIds) {
     // Пересчёт рейтинга
     const uptimePct = parseFloat(item.uptime) || 99.9;
     item.score = parseFloat(calculateScore(item.ttfb, uptimePct, priceRub).toFixed(1));
+    
+    console.log(`     → Score: ${item.score}/10 (TTFB: ${item.ttfb}ms, Uptime: ${item.uptime}, Price: ${priceRub}₽)`);
   }
 
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-  console.log(`✅ ${filePath} обновлён`);
+  console.log(`\n✅ ${filePath} обновлён`);
 }
 
 // ===== ГЛАВНАЯ =====
@@ -129,7 +177,7 @@ async function main() {
   console.log('🔄 Запуск обновления метрик...');
   await updateFile('src/data/hosting.json', MONITOR_IDS.hosting);
   await updateFile('src/data/vps.json', MONITOR_IDS.vps);
-  console.log('✅ Готово');
+  console.log('\n✅ Готово');
 }
 
 main().catch(console.error);
