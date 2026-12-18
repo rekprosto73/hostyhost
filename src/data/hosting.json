@@ -4,7 +4,7 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 99 ₽/мес",
-    "ttfb": 1282,
+    "ttfb": 1355,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
@@ -20,7 +20,7 @@
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 85 ₽/мес",
-    "ttfb": 1081,
+    "ttfb": 1482,
     "ttfb_regions": {
       "ru": 195,
       "eu": 210,
@@ -36,14 +36,14 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 169 ₽/мес",
-    "ttfb": 982,
+    "ttfb": 421,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 5.7,
+    "score": 6.4,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596"
   },
@@ -52,7 +52,7 @@
     "name": "Ipipe",
     "url": "https://ipipe.ru",
     "price": "от 95 ₽/мес",
-    "ttfb": 1132,
+    "ttfb": 983,
     "ttfb_regions": {
       "ru": 230,
       "eu": 250,
@@ -68,7 +68,7 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 520 ₽/мес",
-    "ttfb": 915,
+    "ttfb": 964,
     "ttfb_regions": {
       "ru": 185,
       "eu": 200,
@@ -84,7 +84,7 @@
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 494 ₽/мес",
-    "ttfb": 678,
+    "ttfb": 1031,
     "ttfb_regions": {
       "ru": 220,
       "eu": 240,
