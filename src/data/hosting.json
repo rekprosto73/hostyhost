@@ -4,14 +4,14 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 99 ₽/мес",
-    "ttfb": 120,
+    "ttfb": 427,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
       "us": 220
     },
     "uptime": "99.99%",
-    "score": 9.7,
+    "score": 6.6,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go"
   },
@@ -20,14 +20,14 @@
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 85 ₽/мес",
-    "ttfb": 155,
+    "ttfb": 486,
     "ttfb_regions": {
       "ru": 195,
       "eu": 210,
       "us": 250
     },
     "uptime": "99.92%",
-    "score": 9.3,
+    "score": 6,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349"
   },
@@ -36,14 +36,14 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 169 ₽/мес",
-    "ttfb": 159,
+    "ttfb": 419,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 9.1,
+    "score": 6.5,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596"
   },
@@ -84,14 +84,14 @@
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 494 ₽/мес",
-    "ttfb": 137,
+    "ttfb": 387,
     "ttfb_regions": {
       "ru": 220,
       "eu": 240,
       "us": 280
     },
     "uptime": "99.94%",
-    "score": 8.4,
+    "score": 5.9,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617"
   }
