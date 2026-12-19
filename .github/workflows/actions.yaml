@@ -34,8 +34,18 @@ jobs:
           git config --global user.email "github-actions@github.com"
           git config --global user.name "GitHub Actions"
           git add src/data/hosting.json src/data/vps.json
-          git diff --cached --quiet || git commit -m "📊 Daily metrics update: $(date '+%d %B %Y')"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "📊 Daily metrics update: $(date '+%d %B %Y')"
+          fi
+          # Решаем гонку: если удалённая ветка ушла вперёд — перебазируемся
+          if ! git push origin main; then
+            git pull --rebase origin main || {
+              git checkout --theirs src/data/hosting.json src/data/vps.json
+              git add src/data/hosting.json src/data/vps.json
+              git rebase --continue
+            }
+            git push origin main
+          fi
 
   build-and-deploy:
     needs: update-metrics
