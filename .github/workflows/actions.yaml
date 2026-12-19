@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '0 6 * * *'  # каждый день в 06:00 UTC = 09:00 МСК
+  workflow_dispatch:  # ручной запуск
 
 permissions:
   contents: write
@@ -41,6 +42,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull latest metrics from update-metrics job
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
