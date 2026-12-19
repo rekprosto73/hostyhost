@@ -4,14 +4,14 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 99 ₽/мес",
-    "ttfb": 427,
+    "ttfb": 440,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
       "us": 220
     },
     "uptime": "99.99%",
-    "score": 6.6,
+    "score": 6.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go"
   },
@@ -36,14 +36,14 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 169 ₽/мес",
-    "ttfb": 419,
+    "ttfb": 482,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 6.5,
+    "score": 5.8,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596"
   },
@@ -68,14 +68,14 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 520 ₽/мес",
-    "ttfb": 103,
+    "ttfb": 406,
     "ttfb_regions": {
       "ru": 185,
       "eu": 200,
       "us": 240
     },
     "uptime": "99.97%",
-    "score": 8.7,
+    "score": 5.7,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791"
   },
@@ -84,7 +84,7 @@
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 494 ₽/мес",
-    "ttfb": 387,
+    "ttfb": 386,
     "ttfb_regions": {
       "ru": 220,
       "eu": 240,

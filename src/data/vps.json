@@ -7,9 +7,9 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 424,
+    "ttfb": 439,
     "uptime": "99.99%",
-    "score": 6,
+    "score": 5.8,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go"
   },
@@ -49,9 +49,9 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 386,
+    "ttfb": 411,
     "uptime": "99.95%",
-    "score": 7.1,
+    "score": 6.9,
     "badge": "Free Tier — лучший старт",
     "affiliateLink": "https://www.reg.ru/vps/free/?rlink=reflink-5742617"
   },
