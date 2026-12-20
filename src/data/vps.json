@@ -63,9 +63,9 @@
     "cpu": "1 ядро 3.3 ГГц",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 250,
+    "ttfb": 321,
     "uptime": "99.98%",
-    "score": 6.2,
+    "score": 5.5,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596"
   },
