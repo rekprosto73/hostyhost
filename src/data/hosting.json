@@ -4,14 +4,14 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 99 ₽/мес",
-    "ttfb": 440,
+    "ttfb": 401,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
       "us": 220
     },
     "uptime": "99.99%",
-    "score": 6.5,
+    "score": 6.9,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go"
   },
@@ -20,14 +20,14 @@
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 85 ₽/мес",
-    "ttfb": 486,
+    "ttfb": 478,
     "ttfb_regions": {
       "ru": 195,
       "eu": 210,
       "us": 250
     },
     "uptime": "99.92%",
-    "score": 6,
+    "score": 6.1,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349"
   },
@@ -36,14 +36,14 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 169 ₽/мес",
-    "ttfb": 460,
+    "ttfb": 422,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 6.1,
+    "score": 6.4,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596"
   },
@@ -68,14 +68,14 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 520 ₽/мес",
-    "ttfb": 406,
+    "ttfb": 438,
     "ttfb_regions": {
       "ru": 185,
       "eu": 200,
       "us": 240
     },
     "uptime": "99.97%",
-    "score": 5.7,
+    "score": 5.4,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791"
   },
