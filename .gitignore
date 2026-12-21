@@ -27,3 +27,6 @@ pnpm-workspace.yaml
 
 .astro.env
 .astro/
+*.swp
+*.swo
+*.swn
