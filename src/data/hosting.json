@@ -4,7 +4,7 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 249 ₽/мес",
-    "ttfb": 114,
+    "ttfb": 116,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
@@ -13,23 +13,25 @@
     "uptime": "99.99%",
     "score": 9.3,
     "badge": "Лучший аптайм",
-    "affiliateLink": "https://sweb.ru/?promo=sweb2go"
+    "affiliateLink": "https://sweb.ru/?promo=sweb2go",
+    "ttfb_ru": 116
   },
   {
     "id": "webhost1",
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 225 ₽/мес",
-    "ttfb": 166,
+    "ttfb": 136,
     "ttfb_regions": {
       "ru": 195,
       "eu": 210,
       "us": 250
     },
     "uptime": "99.92%",
-    "score": 8.8,
+    "score": 9.1,
     "badge": "Самый доступный",
-    "affiliateLink": "https://webhost1.ru/?r=168349"
+    "affiliateLink": "https://webhost1.ru/?r=168349",
+    "ttfb_ru": 136
   },
   {
     "id": "timeweb",
@@ -45,14 +47,15 @@
     "uptime": "99.95%",
     "score": 8.2,
     "badge": "Лучший для новичков",
-    "affiliateLink": "https://timeweb.com/ru/?i=152596"
+    "affiliateLink": "https://timeweb.com/ru/?i=152596",
+    "ttfb_ru": 160
   },
   {
     "id": "ipipe",
     "name": "Ipipe",
     "url": "https://ipipe.ru",
     "price": "от 5 ₽/мес",
-    "ttfb": 141,
+    "ttfb": 143,
     "ttfb_regions": {
       "ru": 230,
       "eu": 250,
@@ -61,30 +64,32 @@
     "uptime": "99.90%",
     "score": 9.5,
     "badge": "Выгодный старт",
-    "affiliateLink": "https://ipipe.ru?pid=38457"
+    "affiliateLink": "https://ipipe.ru?pid=38457",
+    "ttfb_ru": 143
   },
   {
     "id": "beget",
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 420 ₽/мес",
-    "ttfb": 96,
+    "ttfb": 107,
     "ttfb_regions": {
       "ru": 185,
       "eu": 200,
       "us": 240
     },
     "uptime": "99.97%",
-    "score": 9,
+    "score": 8.9,
     "badge": null,
-    "affiliateLink": "https://beget.com/p9012791"
+    "affiliateLink": "https://beget.com/p9012791",
+    "ttfb_ru": 107
   },
   {
     "id": "reg",
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 420 ₽/мес",
-    "ttfb": 145,
+    "ttfb": 146,
     "ttfb_regions": {
       "ru": 220,
       "eu": 240,
@@ -93,6 +98,7 @@
     "uptime": "99.94%",
     "score": 8.5,
     "badge": "Бесплатный VPS 3 мес.",
-    "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617"
+    "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
+    "ttfb_ru": 146
   }
 ]

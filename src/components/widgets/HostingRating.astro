@@ -28,6 +28,9 @@ const ttfbStyle = (ms: number) =>
       : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
 
 const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1));
+
+// Fallback: если ttfb_ru нет — используем ttfb
+const getTtfbRu = (item: any) => item.ttfb_ru ?? item.ttfb;
 ---
 
 <section class="py-16 sm:py-20">
@@ -63,6 +66,7 @@ const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '�
               )
             }
             <th class="px-4 py-3 font-semibold text-white">TTFB (мс)</th>
+            <th class="px-4 py-3 font-semibold text-white">RU (мс)</th>
             <th class="px-4 py-3 font-semibold text-white text-center">Рейтинг</th>
             <th class="px-4 py-3 font-semibold text-white text-right">Действие</th>
           </tr>
@@ -72,6 +76,7 @@ const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '�
             sorted.map((item, index) => {
               const isTop = index === 0;
               const it = item as { cpu: string; ram: string; disk: string };
+              const ttfbRu = getTtfbRu(item);
               return (
                 <tr
                   class:list={[
@@ -109,6 +114,13 @@ const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '�
                       class={`inline-flex items-center rounded-lg px-2.5 py-1 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
                     >
                       {item.ttfb} мс
+                    </span>
+                  </td>
+                  <td class="px-4 py-4">
+                    <span
+                      class={`inline-flex items-center rounded-lg px-2.5 py-1 text-sm font-bold ${ttfbStyle(ttfbRu)}`}
+                    >
+                      {ttfbRu} мс
                     </span>
                   </td>
                   <td class="px-4 py-4 text-center">
@@ -161,6 +173,7 @@ const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '�
         sorted.map((item, index) => {
           const isTop = index === 0;
           const it = item as { cpu: string; ram: string; disk: string };
+          const ttfbRu = getTtfbRu(item);
           return (
             <a
               href={item.affiliateLink}
@@ -196,39 +209,65 @@ const medal = (i: number) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '�
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 mb-3">
-                <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
-                  <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
-                </div>
-                <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wide text-muted-foreground">TTFB</div>
-                  <span
-                    class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
-                  >
-                    {item.ttfb} мс
-                  </span>
-                </div>
-                {dataType === 'vps' ? (
-                  <>
-                    <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
-                      <div class="text-[10px] uppercase tracking-wide text-muted-foreground">CPU / RAM</div>
-                      <div class="font-semibold text-foreground text-sm whitespace-nowrap">
-                        {it.cpu} / {it.ram}
-                      </div>
-                    </div>
-                    <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
-                      <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Диск</div>
-                      <div class="font-semibold text-foreground text-sm whitespace-nowrap">{it.disk}</div>
-                    </div>
-                  </>
-                ) : (
-                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2 col-span-2">
+              {dataType === 'hosting' ? (
+                /* Хостинг: 4 карточки в сетке 2×2 */
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
+                    <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">TTFB</div>
+                    <span
+                      class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
+                    >
+                      {item.ttfb} мс
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">RU TTFB</div>
+                    <span class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}>
+                      {ttfbRu} мс
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
                     <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Аптайм</div>
                     <div class="font-semibold text-foreground text-sm">{item.uptime}</div>
                   </div>
-                )}
-              </div>
+                </div>
+              ) : (
+                /* VPS: 6 карточек в сетке 2×3 */
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2 col-span-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
+                    <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">TTFB</div>
+                    <span
+                      class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(item.ttfb)}`}
+                    >
+                      {item.ttfb} мс
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">RU TTFB</div>
+                    <span class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}>
+                      {ttfbRu} мс
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">CPU / RAM</div>
+                    <div class="font-semibold text-foreground text-sm whitespace-nowrap">
+                      {it.cpu} / {it.ram}
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Диск</div>
+                    <div class="font-semibold text-foreground text-sm whitespace-nowrap">{it.disk}</div>
+                  </div>
+                </div>
+              )}
 
               <div
                 class:list={[
