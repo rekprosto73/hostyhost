@@ -27,6 +27,7 @@ jobs:
       - name: Update metrics
         env:
           UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}
+          GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
         run: node scripts/update-metrics.js
 
       - name: Commit and push updated data
