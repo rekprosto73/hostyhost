@@ -52,12 +52,12 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 377,
+    "ttfb": 390,
     "uptime": "99.95%",
-    "score": 6.1,
+    "score": 6,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 377
+    "ttfb_ru": 390
   },
   {
     "id": "timeweb-vps",
@@ -67,12 +67,12 @@
     "cpu": "1 ядро 3.3 ГГц",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 127,
+    "ttfb": 323,
     "uptime": "99.98%",
-    "score": 7.2,
+    "score": 5.3,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596",
-    "ttfb_ru": 127
+    "ttfb_ru": 323
   },
   {
     "id": "ipipe-vps",
