@@ -5,7 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '0 6 * * *'  # каждый день в 06:00 UTC = 09:00 МСК
-  workflow_dispatch:  # ручной запуск
+  workflow_dispatch:      # ручной запуск
 
 permissions:
   contents: write
@@ -29,22 +29,23 @@ jobs:
           UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}
         run: node scripts/update-metrics.js
 
-      - name: Commit updated data
+      - name: Commit and push updated data
         run: |
           git config --global user.email "github-actions@github.com"
           git config --global user.name "GitHub Actions"
           git add src/data/hosting.json src/data/vps.json
           if ! git diff --cached --quiet; then
             git commit -m "📊 Daily metrics update: $(date '+%d %B %Y')"
-          fi
-          # Решаем гонку: если удалённая ветка ушла вперёд — перебазируемся
-          if ! git push origin main; then
+            # Сначала pull — подтянуть чужие коммиты (например, правки цен)
             git pull --rebase origin main || {
+              # При конфликте берём СВОИ свежие замеры (--theirs при rebase)
               git checkout --theirs src/data/hosting.json src/data/vps.json
               git add src/data/hosting.json src/data/vps.json
               git rebase --continue
             }
             git push origin main
+          else
+            echo "No metrics changes, skipping commit"
           fi
 
   build-and-deploy:
