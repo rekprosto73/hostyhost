@@ -2,13 +2,11 @@ import fs from 'fs';
 import https from 'https';
 import { config } from 'dotenv';
 
-config(); // Загружает переменные из .env
+config();
 
-// ===== НАСТРОЙКИ =====
 const UPTIMEROBOT_API_KEY = process.env.UPTIMEROBOT_API_KEY;
 const GLOBALPING_TOKEN = process.env.GLOBALPING_TOKEN;
 
-// Соответствие: имя провайдера → ID монитора UptimeRobot
 const MONITOR_IDS = {
   hosting: {
     'SpaceWeb': '805075900',
@@ -28,19 +26,10 @@ const MONITOR_IDS = {
   }
 };
 
-// ===== ФУНКЦИИ ЗАМЕРА =====
-
-/**
- * Измеряет TTFB с 5 попытками, берёт минимум из валидных (≤500 мс).
- * Если все попытки неудачные — возвращает null (старое значение сохраняется).
- * Запускается на GitHub Actions (раннер в США/Европе) — это "Global" замер.
- */
 function measureTTFB(url, attempts = 5) {
   return new Promise(async (resolve) => {
     const results = [];
-
     console.log(`\n  📡 Measuring ${url} (${attempts} attempts)...`);
-
     for (let i = 0; i < attempts; i++) {
       const ttfb = await new Promise((res) => {
         const start = Date.now();
@@ -60,18 +49,10 @@ function measureTTFB(url, attempts = 5) {
         req.on('timeout', () => { req.destroy(); res(9999); });
         req.on('error', () => res(9999));
       });
-
       console.log(`     Attempt ${i + 1}: ${ttfb} ms${ttfb > 500 ? ' ✗ (ignored)' : ' ✓'}`);
-
-      if (ttfb <= 500) {
-        results.push(ttfb);
-      }
-
-      if (i < attempts - 1) {
-        await new Promise(r => setTimeout(r, 1000));
-      }
+      if (ttfb <= 500) results.push(ttfb);
+      if (i < attempts - 1) await new Promise(r => setTimeout(r, 1000));
     }
-
     if (results.length === 0) {
       console.log(`     ⚠ No valid measurements — keeping old value`);
       resolve(null);
@@ -83,17 +64,10 @@ function measureTTFB(url, attempts = 5) {
   });
 }
 
-/**
- * РФ-замер TTFB через Globalping (пробы в России, домашние провайдеры).
- * target — только hostname (sweb.ru, не https://sweb.ru).
- * TTFB берём из result.timings.firstByte.
- * Использует токен GLOBALPING_TOKEN если задан (снимает лимиты для датацентровых IP).
- */
 async function measureTTFBGlobalping(url, location = 'RU') {
   try {
     const hostname = new URL(url).hostname;
     console.log(`  🌍 Globalping: measuring ${hostname} from ${location}...`);
-
     const headers = {
       'Content-Type': 'application/json',
       'User-Agent': 'HostyHost/1.0',
@@ -102,7 +76,6 @@ async function measureTTFBGlobalping(url, location = 'RU') {
     if (GLOBALPING_TOKEN) {
       headers['Authorization'] = `Bearer ${GLOBALPING_TOKEN}`;
     }
-
     const createRes = await fetch('https://api.globalping.io/v1/measurements', {
       method: 'POST',
       headers,
@@ -113,23 +86,17 @@ async function measureTTFBGlobalping(url, location = 'RU') {
         limit: 1,
       }),
     });
-
     if (!createRes.ok) {
       const errText = await createRes.text();
       console.log(`     ⚠ Globalping API error: ${createRes.status} — ${errText.slice(0, 200)}`);
       return null;
     }
-
     const { id } = await createRes.json();
-
     for (let i = 0; i < 15; i++) {
       await new Promise((r) => setTimeout(r, 700));
-
       const res = await fetch(`https://api.globalping.io/v1/measurements/${id}`);
       const data = await res.json();
-
       if (data.status === 'in-progress') continue;
-
       if (data.status === 'finished') {
         const r = data.results?.[0]?.result;
         const firstByte = r?.timings?.firstByte;
@@ -140,11 +107,9 @@ async function measureTTFBGlobalping(url, location = 'RU') {
         console.log(`     ⚠ No timings.firstByte in result`);
         return null;
       }
-
       console.log(`     ⚠ Globalping status: ${data.status}`);
       return null;
     }
-
     console.log(`     ⚠ Globalping timeout`);
     return null;
   } catch (error) {
@@ -178,76 +143,49 @@ async function getUptimeFromAPI(monitorIds) {
   return result;
 }
 
-// ===== НОРМАЛИЗАЦИЯ И РЕЙТИНГ =====
-
 function normalizeTTFB(ms) {
   return Math.max(0, Math.min(10, 10 - (ms - 100) / 40));
 }
-
 function normalizeUptime(pct) {
   return Math.max(0, Math.min(10, (pct - 95) * 2));
 }
-
 function normalizePrice(priceRub) {
   return Math.max(0, Math.min(10, 10 - (priceRub - 50) / 95));
 }
-
 function calculateScore(ttfb, uptime, price) {
-  const ttfbScore = normalizeTTFB(ttfb);
-  const uptimeScore = normalizeUptime(uptime);
-  const priceScore = normalizePrice(price);
-  return (ttfbScore * 0.4 + uptimeScore * 0.35 + priceScore * 0.25);
+  return (normalizeTTFB(ttfb) * 0.4 + normalizeUptime(uptime) * 0.35 + normalizePrice(price) * 0.25);
 }
-
-// ===== ОБНОВЛЕНИЕ JSON =====
 
 async function updateFile(filePath, monitorIds) {
   const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   const uptimes = await getUptimeFromAPI(Object.values(monitorIds));
-
   for (const item of data) {
     console.log(`\n📊 ${item.name}:`);
-
-    // 1. Глобальный замер с раннера (GitHub Actions, США/Европа)
     const newTTFB = await measureTTFB(item.url);
-
     if (newTTFB !== null) {
       item.ttfb = newTTFB;
     } else {
       console.log(`     Keeping old TTFB: ${item.ttfb} ms`);
     }
-
-    // 2. РФ-замер через Globalping (Москва, домашние провайдеры)
     const ttfbRU = await measureTTFBGlobalping(item.url, 'RU');
-
     if (ttfbRU !== null) {
       item.ttfb_ru = ttfbRU;
     } else {
       item.ttfb_ru = item.ttfb;
       console.log(`     ⚠ Using global TTFB as fallback: ${item.ttfb_ru} ms`);
     }
-
-    // 3. Аптайм из UptimeRobot
     if (uptimes[item.name]) {
       item.uptime = uptimes[item.name].toFixed(2) + '%';
     }
-
-    // 4. Цена в рублях
     const priceMatch = item.price.match(/(\d+)/);
     const priceRub = priceMatch ? parseInt(priceMatch[1]) : 500;
-
-    // 5. Пересчёт рейтинга по РФ-значению (честно для российской аудитории)
     const uptimePct = parseFloat(item.uptime) || 99.9;
     item.score = parseFloat(calculateScore(item.ttfb_ru, uptimePct, priceRub).toFixed(1));
-
     console.log(`     → Score: ${item.score}/10 (Global: ${item.ttfb}ms, RU: ${item.ttfb_ru}ms, Uptime: ${item.uptime}, Price: ${priceRub}₽)`);
   }
-
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
   console.log(`\n✅ ${filePath} обновлён`);
 }
-
-// ===== ГЛАВНАЯ =====
 
 async function main() {
   console.log('🔄 Запуск обновления метрик...');
