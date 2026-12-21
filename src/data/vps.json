@@ -35,9 +35,9 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ SSD",
-    "ttfb": 143,
+    "ttfb": 371,
     "uptime": "99.92%",
-    "score": 8.9,
+    "score": 6.6,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349"
   },
@@ -49,9 +49,9 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 157,
+    "ttfb": 378,
     "uptime": "99.95%",
-    "score": 8.3,
+    "score": 6.1,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617"
   },
