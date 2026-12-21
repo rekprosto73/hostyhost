@@ -4,14 +4,14 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 249 ₽/мес",
-    "ttfb": 427,
+    "ttfb": 480,
     "ttfb_regions": {
       "ru": 165,
       "eu": 180,
       "us": 220
     },
     "uptime": "99.99%",
-    "score": 6.2,
+    "score": 5.7,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go"
   },
