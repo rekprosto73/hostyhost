@@ -210,8 +210,8 @@ const getTtfbRu = (item: any) => item.ttfb_ru ?? item.ttfb;
               </div>
 
               {dataType === 'hosting' ? (
-                /* Хостинг: 4 карточки в сетке 2×2 */
-                <div class="grid grid-cols-2 gap-2 mb-3">
+            /* Хостинг: 4 карточки в сетке 2×2 */
+            <div class="grid grid-cols-2 gap-2 mb-3">
                   <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
                     <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
                     <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
@@ -226,7 +226,9 @@ const getTtfbRu = (item: any) => item.ttfb_ru ?? item.ttfb;
                   </div>
                   <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
                     <div class="text-[10px] uppercase tracking-wide text-muted-foreground">RU TTFB</div>
-                    <span class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}>
+                    <span
+                      class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}
+                    >
                       {ttfbRu} мс
                     </span>
                   </div>
@@ -236,8 +238,8 @@ const getTtfbRu = (item: any) => item.ttfb_ru ?? item.ttfb;
                   </div>
                 </div>
               ) : (
-                /* VPS: 6 карточек в сетке 2×3 */
-                <div class="grid grid-cols-2 gap-2 mb-3">
+  /* VPS: 6 карточек в сетке 2×3 */
+  <div class="grid grid-cols-2 gap-2 mb-3">
                   <div class="rounded-lg bg-[#d1d5e9] px-3 py-2 col-span-2">
                     <div class="text-[10px] uppercase tracking-wide text-muted-foreground">Цена от</div>
                     <div class="font-semibold text-foreground text-sm whitespace-nowrap">{item.price}</div>
@@ -252,7 +254,9 @@ const getTtfbRu = (item: any) => item.ttfb_ru ?? item.ttfb;
                   </div>
                   <div class="rounded-lg bg-[#d1d5e9] px-3 py-2">
                     <div class="text-[10px] uppercase tracking-wide text-muted-foreground">RU TTFB</div>
-                    <span class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}>
+                    <span
+                      class={`inline-flex items-center rounded px-2 py-0.5 text-sm font-bold ${ttfbStyle(ttfbRu)}`}
+                    >
                       {ttfbRu} мс
                     </span>
                   </div>
