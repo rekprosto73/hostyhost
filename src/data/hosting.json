@@ -38,17 +38,17 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 412,
+    "ttfb": 401,
     "ttfb_regions": {
       "ru": 210,
       "eu": 230,
       "us": 270
     },
     "uptime": "99.95%",
-    "score": 5.6,
+    "score": 5.7,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 412
+    "ttfb_ru": 401
   },
   {
     "id": "ipipe",
@@ -72,17 +72,17 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 420 ₽/мес",
-    "ttfb": 107,
+    "ttfb": 419,
     "ttfb_regions": {
       "ru": 185,
       "eu": 200,
       "us": 240
     },
     "uptime": "99.97%",
-    "score": 8.9,
+    "score": 5.8,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 107
+    "ttfb_ru": 419
   },
   {
     "id": "reg",

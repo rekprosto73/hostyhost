@@ -37,12 +37,12 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ SSD",
-    "ttfb": 156,
+    "ttfb": 496,
     "uptime": "99.92%",
-    "score": 8.8,
+    "score": 5.4,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 156
+    "ttfb_ru": 496
   },
   {
     "id": "reg-vps",
@@ -52,12 +52,12 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 141,
+    "ttfb": 377,
     "uptime": "99.95%",
-    "score": 8.5,
+    "score": 6.1,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 141
+    "ttfb_ru": 377
   },
   {
     "id": "timeweb-vps",
