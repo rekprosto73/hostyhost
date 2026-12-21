@@ -12,7 +12,7 @@
     "score": 5.3,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 640
+    "ttfb_ru": 593
   },
   {
     "id": "beget-vps",
@@ -27,7 +27,7 @@
     "score": 8.8,
     "badge": "Бэкапы бесплатно",
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 23
+    "ttfb_ru": 12
   },
   {
     "id": "webhost1-vps",
@@ -39,10 +39,10 @@
     "disk": "20 ГБ SSD",
     "ttfb": 496,
     "uptime": "99.92%",
-    "score": 9.1,
+    "score": 9.4,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 126
+    "ttfb_ru": 66
   },
   {
     "id": "reg-vps",
@@ -52,12 +52,12 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 382,
+    "ttfb": 485,
     "uptime": "99.95%",
     "score": 8.9,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 52
+    "ttfb_ru": 3
   },
   {
     "id": "timeweb-vps",
@@ -69,10 +69,10 @@
     "disk": "20 ГБ NVMe",
     "ttfb": 462,
     "uptime": "99.98%",
-    "score": 5.4,
+    "score": 7.5,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596",
-    "ttfb_ru": 310
+    "ttfb_ru": 45
   },
   {
     "id": "ipipe-vps",
@@ -87,6 +87,6 @@
     "score": 8.5,
     "badge": null,
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 57
+    "ttfb_ru": 11
   }
 ]
