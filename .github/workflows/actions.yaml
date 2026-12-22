@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 6 * * *'  # каждый день в 06:00 UTC = 09:00 МСК
+    - cron: '0 2 * * *'  # каждый день в 02:00 UTC = 05:00 МСК
   workflow_dispatch:      # ручной запуск
 
 permissions:
