@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '0 2 * * *'  # каждый день в 02:00 UTC = 05:00 МСК
+    - cron: '0 5 * * *'  # 08:00 МСК — страховка
   workflow_dispatch:      # ручной запуск
 
 permissions:
