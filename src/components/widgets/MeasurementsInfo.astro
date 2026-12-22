@@ -1,19 +1,53 @@
+---
+---
 <section id="measurements-info" class="py-10 sm:py-14">
   <div class="px-4 mx-auto lg:px-8 sm:px-6 max-w-4xl">
     <div class="info-card info-card--gradient-animated">
       <h2 class="text-foreground font-bold mb-4 sm:text-2xl text-xl">⚡ Как мы измеряем TTFB</h2>
+
       <p class="text-muted-foreground text-sm sm:text-base mb-4">
-        Замеры TTFB выполняются из одной географической точки в конкретный момент времени. Результат зависит от нагрузки
-        на сервер, времени суток, маршрута трафика, состояния сети и других факторов.
+        Замеры выполняются автоматически каждые 24 часа. Цифры позволяют сравнить
+        провайдеров в одинаковых условиях, но не гарантируют такую же скорость
+        на вашем проекте.
       </p>
+
+      <h3 class="text-foreground font-semibold mb-2 sm:text-lg text-base">Два столбца: Global и RU</h3>
+      <ul class="text-muted-foreground text-sm sm:text-base mb-4 list-disc space-y-1 pl-5">
+        <li><strong>Global</strong> — замер из-за рубежа (США/Европа).</li>
+        <li><strong>RU</strong> — замер из России с обычных пользовательских устройств.</li>
+        <li>Рейтинг считается <strong>по значению RU</strong> — честно для российской аудитории.</li>
+      </ul>
+
+      <h3 class="text-foreground font-semibold mb-2 sm:text-lg text-base">Почему RU обычно быстрее Global</h3>
       <p class="text-muted-foreground text-sm sm:text-base mb-4">
-        Цифры позволяют сравнить провайдеров между собой в одинаковых условиях, но не отражают реальную скорость для
-        вашего конкретного проекта и аудитории. Фактические значения на вашем домене могут отличаться как в лучшую, так
-        и в худшую сторону.
+        Российские серверы физически ближе к Москве, чем к США. Это нормально.
       </p>
-      <p class="text-muted-foreground text-sm sm:text-base">
-        Если вы выбираете хостинг или VPS под серьёзный проект — заходите почаще и сравнивайте результаты. Мы обновляем
-        данные автоматически каждые 24 часа.
+
+      <h3 class="text-foreground font-semibold mb-2 sm:text-lg text-base">Когда RU медленнее Global (аномалия)</h3>
+      <ul class="text-muted-foreground text-sm sm:text-base mb-4 list-disc space-y-1 pl-5">
+        <li><strong>CDN для зарубежного трафика.</strong> Запрос из США попадает на edge-сервер (кэш), из России — напрямую к медленному origin.</li>
+        <li><strong>Разные серверы.</strong> Быстрые — в Европе для международного трафика, медленные — для России.</li>
+        <li><strong>Медленный backend.</strong> Низкий ping + высокий TTFB = сервер долго генерирует страницу (PHP, БД, нет кэша).</li>
+      </ul>
+
+      <h3 class="text-foreground font-semibold mb-2 sm:text-lg text-base">Бытовые сети (eyeballs)</h3>
+      <p class="text-muted-foreground text-sm sm:text-base mb-4">
+        Это бытовые IP в разных регионах РФ (Ростелеком, МГТС, Билайн), а не датацентры, что
+        даёт честную картину для реального посетителя, но добавляет разброс:
+        у каждого провайдера свой пиринг.
+      </p>
+
+      <h3 class="text-foreground font-semibold mb-2 sm:text-lg text-base">Что TTFB не показывает</h3>
+      <ul class="text-muted-foreground text-sm sm:text-base list-disc space-y-1 pl-5">
+        <li>Скорость загрузки статики (CSS, JS, изображения)</li>
+        <li>Время рендеринга в браузере</li>
+        <li>Работу CDN для статических файлов</li>
+        <li>Оптимизацию самого сайта (кэш, сжатие, lazy loading)</li>
+      </ul>
+
+      <p class="text-muted-foreground text-sm sm:text-base mt-4">
+        Быстрый TTFB не гарантирует быстрый сайт, но медленный TTFB почти всегда
+        означает медленный сайт.
       </p>
     </div>
   </div>
