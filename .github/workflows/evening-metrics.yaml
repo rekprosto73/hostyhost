@@ -1,0 +1,65 @@
+name: Evening Metrics Update
+
+on:
+  schedule:
+    - cron: '0 15 * * *'  # 18:00 МСК
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Update metrics
+        env:
+          UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}
+          GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
+        run: node scripts/update-metrics.js
+      - name: Commit and push updated data
+        run: |
+          git config --global user.email "github-actions@github.com"
+          git config --global user.name "GitHub Actions"
+          git add src/data/hosting.json src/data/vps.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Evening metrics update: $(date '+%d %B %Y')"
+            git pull --rebase origin main || {
+              git checkout --theirs src/data/hosting.json src/data/vps.json
+              git add src/data/hosting.json src/data/vps.json
+              git rebase --continue
+            }
+            git push origin main
+          else
+            echo "No metrics changes, skipping commit"
+          fi
+
+  build-and-deploy:
+    needs: update-metrics
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pull latest metrics
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          cname: hostyhost.ru
