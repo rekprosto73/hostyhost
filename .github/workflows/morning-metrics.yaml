@@ -1,10 +1,8 @@
-name: Deploy to GitHub Pages
+name: Morning Metrics Update
 
 on:
-  push:
-    branches: [main]
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 3 * * *'  # 06:00 МСК
   workflow_dispatch:
 
 permissions:
@@ -32,7 +30,7 @@ jobs:
           git config --global user.name "GitHub Actions"
           git add src/data/hosting.json src/data/vps.json
           if ! git diff --cached --quiet; then
-            git commit -m "Daily metrics update: $(date '+%d %B %Y')"
+            git commit -m "Morning metrics update: $(date '+%d %B %Y')"
             git pull --rebase origin main || {
               git checkout --theirs src/data/hosting.json src/data/vps.json
               git add src/data/hosting.json src/data/vps.json
