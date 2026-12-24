@@ -9,31 +9,31 @@
     "score": 5.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 616
+    "ttfb_ru": 689
   },
   {
     "id": "webhost1",
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 225 ₽/мес",
-    "ttfb": 370,
+    "ttfb": 375,
     "uptime": "99.92%",
     "score": 9.5,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 64
+    "ttfb_ru": 69
   },
   {
     "id": "timeweb",
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 312,
+    "ttfb": 145,
     "uptime": "99.95%",
     "score": 8.8,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 31
+    "ttfb_ru": 49
   },
   {
     "id": "ipipe",
@@ -52,7 +52,7 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 420 ₽/мес",
-    "ttfb": 439,
+    "ttfb": 377,
     "uptime": "99.97%",
     "score": 9,
     "badge": null,
@@ -64,11 +64,11 @@
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 420 ₽/мес",
-    "ttfb": 418,
+    "ttfb": 368,
     "uptime": "99.94%",
     "score": 9,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
-    "ttfb_ru": 52
+    "ttfb_ru": 2
   }
 ]
