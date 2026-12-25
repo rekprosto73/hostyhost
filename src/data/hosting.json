@@ -4,12 +4,12 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 249 ₽/мес",
-    "ttfb": 133,
+    "ttfb": 484,
     "uptime": "99.99%",
     "score": 5.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 626
+    "ttfb_ru": 637
   },
   {
     "id": "webhost1",
@@ -18,22 +18,22 @@
     "price": "от 225 ₽/мес",
     "ttfb": 150,
     "uptime": "99.92%",
-    "score": 9.4,
+    "score": 9.3,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 104
+    "ttfb_ru": 123
   },
   {
     "id": "timeweb",
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 171,
+    "ttfb": 496,
     "uptime": "99.95%",
     "score": 8.8,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 91
+    "ttfb_ru": 36
   },
   {
     "id": "ipipe",
@@ -45,7 +45,7 @@
     "score": 9.9,
     "badge": "Выгодный старт",
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 6
+    "ttfb_ru": 5
   },
   {
     "id": "beget",
@@ -57,7 +57,7 @@
     "score": 9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 14
+    "ttfb_ru": 68
   },
   {
     "id": "reg",
@@ -69,6 +69,6 @@
     "score": 9,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
-    "ttfb_ru": 50
+    "ttfb_ru": 53
   }
 ]
