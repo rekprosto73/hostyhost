@@ -9,7 +9,7 @@
     "score": 5.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 656
+    "ttfb_ru": 603
   },
   {
     "id": "webhost1",
@@ -18,22 +18,22 @@
     "price": "от 225 ₽/мес",
     "ttfb": 150,
     "uptime": "99.92%",
-    "score": 9.5,
+    "score": 7.8,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 64
+    "ttfb_ru": 271
   },
   {
     "id": "timeweb",
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 496,
+    "ttfb": 448,
     "uptime": "99.95%",
     "score": 8.8,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 36
+    "ttfb_ru": 43
   },
   {
     "id": "ipipe",
@@ -45,7 +45,7 @@
     "score": 9.9,
     "badge": "Выгодный старт",
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 8
+    "ttfb_ru": 18
   },
   {
     "id": "beget",
@@ -57,7 +57,7 @@
     "score": 9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 16
+    "ttfb_ru": 11
   },
   {
     "id": "reg",
@@ -69,6 +69,6 @@
     "score": 9,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
-    "ttfb_ru": 4
+    "ttfb_ru": 7
   }
 ]
