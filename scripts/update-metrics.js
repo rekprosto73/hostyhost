@@ -26,6 +26,7 @@ const MONITOR_IDS = {
   }
 };
 
+// Локальный TTFB (с GitHub runner, США) — используется как Global TTFB
 function measureTTFB(url, attempts = 5) {
   return new Promise(async (resolve) => {
     const results = [];
@@ -64,31 +65,34 @@ function measureTTFB(url, attempts = 5) {
   });
 }
 
-async function measureTTFBGlobalping(url) {
+// RU TTFB через ping (ICMP) из 3 городов РФ
+// Ping не блокируется WAF, даёт стабильные RTT
+// TTFB ≈ RTT + 20 мс (время обработки HTTP на сервере)
+const HTTP_OVERHEAD = 20;
+
+const RU_CITIES = [
+  { country: 'RU', city: 'Moscow' },
+  { country: 'RU', city: 'Saint Petersburg' },
+  { country: 'RU', city: 'Yekaterinburg' },
+];
+
+async function measurePingRU(url) {
   try {
     const hostname = new URL(url).hostname;
-    console.log(`  🌍 Globalping: measuring ${hostname} from Russia (3 cities)…`);
+    console.log(`  🌍 Ping: measuring ${hostname} from Russia (3 cities)…`);
 
     const headers = {
       'Content-Type': 'application/json',
-      'User-Agent': 'HostyHost/1.0',
-      'Accept-Encoding': 'gzip',
     };
     if (GLOBALPING_TOKEN) {
       headers['Authorization'] = `Bearer ${GLOBALPING_TOKEN}`;
     }
 
-    const RU_CITIES = [
-      { country: 'RU', city: 'Moscow' },
-      { country: 'RU', city: 'Saint Petersburg' },
-      { country: 'RU', city: 'Yekaterinburg' },
-    ];
-
     const createRes = await fetch('https://api.globalping.io/v1/measurements', {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        type: 'http',
+        type: 'ping',
         target: hostname,
         locations: RU_CITIES,
         limit: RU_CITIES.length,
@@ -97,7 +101,7 @@ async function measureTTFBGlobalping(url) {
 
     if (!createRes.ok) {
       const errText = await createRes.text();
-      console.log(`     ⚠ Globalping API error: ${createRes.status} — ${errText.slice(0, 200)}`);
+      console.log(`     ⚠ Ping API error: ${createRes.status} — ${errText.slice(0, 200)}`);
       return null;
     }
 
@@ -111,31 +115,43 @@ async function measureTTFBGlobalping(url) {
       if (data.status === 'in-progress') continue;
 
       if (data.status === 'finished') {
-        const ttfs = data.results
-          .map(r => r.result?.timings?.firstByte)
-          .filter(t => typeof t === 'number' && t > 0);
+        const rtts = data.results
+          .map((r, idx) => {
+            const city = r.probe?.city || RU_CITIES[idx]?.city || 'unknown';
+            const avgRtt = r.result?.timings?.length > 0
+              ? r.result.timings.reduce((sum, t) => sum + (t.rtt || 0), 0) / r.result.timings.length
+              : null;
+            return { city, rtt: avgRtt };
+          })
+          .filter(r => r.rtt !== null && r.rtt > 0);
 
-        if (ttfs.length === 0) {
-          console.log(`     ⚠ No valid results`);
+        if (rtts.length === 0) {
+          console.log(`     ⚠ No valid ping results`);
           return null;
         }
 
-        ttfs.sort((a, b) => a - b);
-        const median = ttfs[Math.floor(ttfs.length / 2)];
-        console.log(`     📊 Measurements: ${ttfs.join(', ')} ms → median: ${median} ms`);
-        return median;
+        for (const r of rtts) {
+          console.log(`        ${r.city}: RTT ${Math.round(r.rtt)} ms`);
+        }
+
+        const rttValues = rtts.map(r => r.rtt).sort((a, b) => a - b);
+        const medianRtt = rttValues[Math.floor(rttValues.length / 2)];
+        const ttfbEstimate = Math.round(medianRtt + HTTP_OVERHEAD);
+
+        console.log(`     📊 Ping RTT median: ${Math.round(medianRtt)} ms + ${HTTP_OVERHEAD} ms HTTP overhead = ${ttfbEstimate} ms`);
+        return ttfbEstimate;
       }
 
       if (data.status === 'failed') {
-        console.log(`     ⚠ Globalping failed`);
+        console.log(`     ⚠ Ping failed`);
         return null;
       }
     }
 
-    console.log(`     ⚠ Globalping timeout`);
+    console.log(`     ⚠ Ping timeout`);
     return null;
   } catch (error) {
-    console.log(`     ⚠ Globalping error: ${error.message}`);
+    console.log(`     ⚠ Ping error: ${error.message}`);
     return null;
   }
 }
@@ -188,20 +204,21 @@ async function updateFile(filePath, monitorIds) {
   for (const item of data) {
     console.log(`\n📊 ${item.name}:`);
 
-    // Локальный TTFB (используется как RU-TTFB, т.к. Globalping блокируется некоторыми хостингами)
+    // Global TTFB (локальный замер с GitHub runner)
     const newTTFB = await measureTTFB(item.url);
     if (newTTFB !== null) {
       item.ttfb = newTTFB;
-      item.ttfb_ru = newTTFB; // Используем локальный замер как RU-TTFB
     } else {
       console.log(`     Keeping old TTFB: ${item.ttfb} ms`);
     }
 
-    // Globalping замер (для информации, но не используется в рейтинге)
-    const ttfbGP = await measureTTFBGlobalping(item.url);
-    if (ttfbGP !== null) {
-      item.ttfb_globalping = ttfbGP;
-      console.log(`     📊 Globalping reference: ${ttfbGP} ms`);
+    // RU TTFB через ping (ICMP) из 3 городов РФ
+    const ttfbRU = await measurePingRU(item.url);
+    if (ttfbRU !== null) {
+      item.ttfb_ru = ttfbRU;
+    } else {
+      item.ttfb_ru = item.ttfb;
+      console.log(`     ⚠ Using global TTFB as fallback: ${item.ttfb_ru} ms`);
     }
 
     // Uptime
@@ -215,7 +232,7 @@ async function updateFile(filePath, monitorIds) {
     const uptimePct = parseFloat(item.uptime) || 99.9;
     item.score = parseFloat(calculateScore(item.ttfb_ru, uptimePct, priceRub).toFixed(1));
 
-    console.log(`     → Score: ${item.score}/10 (Local: ${item.ttfb}ms, RU: ${item.ttfb_ru}ms, Uptime: ${item.uptime}, Price: ${priceRub}₽)`);
+    console.log(`     → Score: ${item.score}/10 (Global: ${item.ttfb}ms, RU: ${item.ttfb_ru}ms, Uptime: ${item.uptime}, Price: ${priceRub}₽)`);
   }
 
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
