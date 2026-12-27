@@ -4,71 +4,77 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 249 ₽/мес",
-    "ttfb": 484,
+    "ttfb": 122,
     "uptime": "99.99%",
-    "score": 5.5,
+    "score": 9.2,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 603
+    "ttfb_ru": 122,
+    "ttfb_globalping": 638
   },
   {
     "id": "webhost1",
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 225 ₽/мес",
-    "ttfb": 150,
+    "ttfb": 151,
     "uptime": "99.92%",
-    "score": 7.8,
+    "score": 9,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 271
+    "ttfb_ru": 151,
+    "ttfb_globalping": 83
   },
   {
     "id": "timeweb",
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 448,
+    "ttfb": 166,
     "uptime": "99.95%",
-    "score": 8.8,
+    "score": 8.1,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 43
+    "ttfb_ru": 166,
+    "ttfb_globalping": 35
   },
   {
     "id": "ipipe",
     "name": "Ipipe",
     "url": "https://ipipe.ru",
     "price": "от 5 ₽/мес",
-    "ttfb": 145,
+    "ttfb": 156,
     "uptime": "99.90%",
-    "score": 9.9,
+    "score": 9.4,
     "badge": "Выгодный старт",
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 18
+    "ttfb_ru": 156,
+    "ttfb_globalping": 11
   },
   {
     "id": "beget",
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 420 ₽/мес",
-    "ttfb": 104,
+    "ttfb": 112,
     "uptime": "99.97%",
-    "score": 9,
+    "score": 8.9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 11
+    "ttfb_ru": 112,
+    "ttfb_globalping": 10
   },
   {
     "id": "reg",
     "name": "Reg.ru",
     "url": "https://www.reg.ru",
     "price": "от 420 ₽/мес",
-    "ttfb": 140,
+    "ttfb": 146,
     "uptime": "99.94%",
-    "score": 9,
+    "score": 8.5,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
-    "ttfb_ru": 7
+    "ttfb_ru": 146,
+    "ttfb_globalping": 12
   }
 ]

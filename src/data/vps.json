@@ -12,7 +12,8 @@
     "score": 5.3,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 698
+    "ttfb_ru": 698,
+    "ttfb_globalping": 649
   },
   {
     "id": "beget-vps",
@@ -22,12 +23,13 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "15 ГБ NVMe",
-    "ttfb": 145,
+    "ttfb": 148,
     "uptime": "99.97%",
-    "score": 8.8,
+    "score": 8.3,
     "badge": "Бэкапы бесплатно",
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 12
+    "ttfb_ru": 148,
+    "ttfb_globalping": 15
   },
   {
     "id": "webhost1-vps",
@@ -37,12 +39,13 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ SSD",
-    "ttfb": 431,
+    "ttfb": 161,
     "uptime": "99.92%",
-    "score": 9.4,
+    "score": 8.7,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 71
+    "ttfb_ru": 161,
+    "ttfb_globalping": 67
   },
   {
     "id": "reg-vps",
@@ -52,12 +55,13 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 458,
+    "ttfb": 155,
     "uptime": "99.95%",
-    "score": 8.9,
+    "score": 8.3,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 8
+    "ttfb_ru": 155,
+    "ttfb_globalping": 12
   },
   {
     "id": "timeweb-vps",
@@ -67,12 +71,13 @@
     "cpu": "1 ядро 3.3 ГГц",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 421,
+    "ttfb": 146,
     "uptime": "99.98%",
-    "score": 7.5,
+    "score": 7,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596",
-    "ttfb_ru": 43
+    "ttfb_ru": 146,
+    "ttfb_globalping": 43
   },
   {
     "id": "ipipe-vps",
@@ -82,11 +87,12 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ SSD",
-    "ttfb": 135,
+    "ttfb": 147,
     "uptime": "99.90%",
-    "score": 8.5,
+    "score": 8,
     "badge": null,
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 6
+    "ttfb_ru": 147,
+    "ttfb_globalping": 13
   }
 ]
