@@ -9,10 +9,10 @@
     "disk": "20 ГБ NVMe",
     "ttfb": 393,
     "uptime": "99.99%",
-    "score": 6.3,
+    "score": 9.3,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 393,
+    "ttfb_ru": 67,
     "ttfb_globalping": 686
   },
   {
@@ -25,10 +25,10 @@
     "disk": "15 ГБ NVMe",
     "ttfb": 148,
     "uptime": "99.97%",
-    "score": 8.3,
+    "score": 8.8,
     "badge": "Бэкапы бесплатно",
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 148,
+    "ttfb_ru": 30,
     "ttfb_globalping": 10
   },
   {
@@ -41,10 +41,10 @@
     "disk": "20 ГБ SSD",
     "ttfb": 491,
     "uptime": "99.92%",
-    "score": 5.4,
+    "score": 9.4,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 491,
+    "ttfb_ru": 29,
     "ttfb_globalping": 96
   },
   {
@@ -57,10 +57,10 @@
     "disk": "10 ГБ SSD",
     "ttfb": 155,
     "uptime": "99.95%",
-    "score": 8.3,
+    "score": 8.9,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 155,
+    "ttfb_ru": 33,
     "ttfb_globalping": 12
   },
   {
@@ -73,10 +73,10 @@
     "disk": "20 ГБ NVMe",
     "ttfb": 367,
     "uptime": "99.98%",
-    "score": 4.8,
+    "score": 7.5,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596",
-    "ttfb_ru": 367,
+    "ttfb_ru": 43,
     "ttfb_globalping": 24
   },
   {
@@ -89,10 +89,10 @@
     "disk": "20 ГБ SSD",
     "ttfb": 147,
     "uptime": "99.90%",
-    "score": 8,
+    "score": 8.5,
     "badge": null,
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 147,
+    "ttfb_ru": 30,
     "ttfb_globalping": 12
   }
 ]
