@@ -4,12 +4,12 @@
     "name": "SpaceWeb",
     "url": "https://sweb.ru",
     "price": "от 249 ₽/мес",
-    "ttfb": 449,
+    "ttfb": 401,
     "uptime": "99.99%",
     "score": 9.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 40,
+    "ttfb_ru": 38,
     "ttfb_globalping": 665
   },
   {
@@ -22,7 +22,7 @@
     "score": 9.5,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 29,
+    "ttfb_ru": 30,
     "ttfb_globalping": 68
   },
   {
@@ -30,7 +30,7 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 243,
+    "ttfb": 447,
     "uptime": "99.95%",
     "score": 8.8,
     "badge": "Лучший для новичков",
@@ -48,7 +48,7 @@
     "score": 9.9,
     "badge": "Выгодный старт",
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 31,
+    "ttfb_ru": 30,
     "ttfb_globalping": 12
   },
   {
@@ -56,12 +56,12 @@
     "name": "Beget",
     "url": "https://beget.com",
     "price": "от 420 ₽/мес",
-    "ttfb": 112,
+    "ttfb": 405,
     "uptime": "99.97%",
     "score": 9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 29,
+    "ttfb_ru": 30,
     "ttfb_globalping": 46
   },
   {
