@@ -9,7 +9,7 @@
     "score": 9.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 38,
+    "ttfb_ru": 36,
     "ttfb_globalping": 665
   },
   {
@@ -17,12 +17,12 @@
     "name": "Webhost1",
     "url": "https://webhost1.ru",
     "price": "от 225 ₽/мес",
-    "ttfb": 151,
+    "ttfb": 487,
     "uptime": "99.92%",
     "score": 9.5,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 30,
+    "ttfb_ru": 29,
     "ttfb_globalping": 68
   },
   {
@@ -61,7 +61,7 @@
     "score": 9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 30,
+    "ttfb_ru": 28,
     "ttfb_globalping": 46
   },
   {
@@ -74,7 +74,7 @@
     "score": 9,
     "badge": "Бесплатный VPS 3 мес.",
     "affiliateLink": "https://www.reg.ru/hosting/?rlink=reflink-5742617",
-    "ttfb_ru": 31,
+    "ttfb_ru": 32,
     "ttfb_globalping": 53
   }
 ]
