@@ -28,7 +28,7 @@
     "score": 8.8,
     "badge": "Бэкапы бесплатно",
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 30,
+    "ttfb_ru": 28,
     "ttfb_globalping": 10
   },
   {
@@ -44,7 +44,7 @@
     "score": 9.4,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 30,
+    "ttfb_ru": 29,
     "ttfb_globalping": 96
   },
   {
@@ -55,7 +55,7 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 395,
+    "ttfb": 468,
     "uptime": "99.95%",
     "score": 8.9,
     "badge": null,
@@ -71,7 +71,7 @@
     "cpu": "1 ядро 3.3 ГГц",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 494,
+    "ttfb": 461,
     "uptime": "99.98%",
     "score": 7.5,
     "badge": "Почасовая оплата",
@@ -92,7 +92,7 @@
     "score": 8.5,
     "badge": null,
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 31,
+    "ttfb_ru": 30,
     "ttfb_globalping": 12
   }
 ]
