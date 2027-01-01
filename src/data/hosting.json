@@ -9,7 +9,7 @@
     "score": 9.5,
     "badge": "Лучший аптайм",
     "affiliateLink": "https://sweb.ru/?promo=sweb2go",
-    "ttfb_ru": 38,
+    "ttfb_ru": 56,
     "ttfb_globalping": 665
   },
   {
@@ -22,7 +22,7 @@
     "score": 9.5,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 64,
+    "ttfb_ru": 29,
     "ttfb_globalping": 68
   },
   {
@@ -30,12 +30,12 @@
     "name": "Timeweb",
     "url": "https://timeweb.com",
     "price": "от 510 ₽/мес",
-    "ttfb": 491,
+    "ttfb": 211,
     "uptime": "99.95%",
     "score": 8.8,
     "badge": "Лучший для новичков",
     "affiliateLink": "https://timeweb.com/ru/?i=152596",
-    "ttfb_ru": 28,
+    "ttfb_ru": 33,
     "ttfb_globalping": 46
   },
   {
@@ -48,7 +48,7 @@
     "score": 9.9,
     "badge": "Выгодный старт",
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 29,
+    "ttfb_ru": 35,
     "ttfb_globalping": 12
   },
   {
@@ -61,7 +61,7 @@
     "score": 9,
     "badge": null,
     "affiliateLink": "https://beget.com/p9012791",
-    "ttfb_ru": 30,
+    "ttfb_ru": 28,
     "ttfb_globalping": 46
   },
   {

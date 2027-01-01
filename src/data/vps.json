@@ -39,12 +39,12 @@
     "cpu": "1 ядро",
     "ram": "1 ГБ",
     "disk": "20 ГБ SSD",
-    "ttfb": 492,
+    "ttfb": 437,
     "uptime": "99.92%",
     "score": 9.4,
     "badge": "Самый доступный",
     "affiliateLink": "https://webhost1.ru/?r=168349",
-    "ttfb_ru": 30,
+    "ttfb_ru": 29,
     "ttfb_globalping": 96
   },
   {
@@ -55,12 +55,12 @@
     "cpu": "1 vCPU",
     "ram": "1 ГБ",
     "disk": "10 ГБ SSD",
-    "ttfb": 462,
+    "ttfb": 465,
     "uptime": "99.95%",
     "score": 8.9,
     "badge": null,
     "affiliateLink": "https://www.reg.ru/vps/?rlink=reflink-5742617",
-    "ttfb_ru": 30,
+    "ttfb_ru": 29,
     "ttfb_globalping": 12
   },
   {
@@ -71,12 +71,12 @@
     "cpu": "1 ядро 3.3 ГГц",
     "ram": "1 ГБ",
     "disk": "20 ГБ NVMe",
-    "ttfb": 450,
+    "ttfb": 425,
     "uptime": "99.98%",
     "score": 7.5,
     "badge": "Почасовая оплата",
     "affiliateLink": "https://timeweb.cloud/?i=152596",
-    "ttfb_ru": 28,
+    "ttfb_ru": 30,
     "ttfb_globalping": 24
   },
   {
@@ -92,7 +92,7 @@
     "score": 8.5,
     "badge": null,
     "affiliateLink": "https://ipipe.ru?pid=38457",
-    "ttfb_ru": 40,
+    "ttfb_ru": 29,
     "ttfb_globalping": 12
   }
 ]
